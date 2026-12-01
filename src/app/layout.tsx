@@ -20,8 +20,14 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html lang="ko" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        {/* Pretendard: 실제 쓰인 글자만 내려받는 dynamic subset */}
+        <link
+          rel="stylesheet"
+          crossOrigin="anonymous"
+          href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
+        />
       </head>
-      <body className="bg-white text-gray-900 antialiased transition-colors dark:bg-gray-950 dark:text-gray-100">
+      <body className="min-h-screen bg-gradient-to-b from-[#FFF8EE] via-[#FFEFE2] to-[#FCDCC6] bg-fixed text-stone-800 antialiased dark:from-[#1E1916] dark:via-[#211A16] dark:to-[#2B1F18] dark:text-stone-100">
         {children}
       </body>
     </html>
